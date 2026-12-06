@@ -1,7 +1,7 @@
 {
   "workflows": {
     "Nightly": {
-      "version": "0.13.5",
+      "version": "0.13.6",
       "name": "Nightly",
       "name_slug": "nightly",
       "job_timeout": 20,
@@ -296,8 +296,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.5",
-          "hash": "4d3fdc15135084bf02b2f4bd48c712d3d06c3f023b9a917cd095b60d336afac6",
+          "version": "0.13.6",
+          "hash": "a8324394894e9ac66191e6ff143b9d6ff66b330bf510ffdfe2d17a5fc3b89eb1",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -313,7 +313,7 @@
       ]
     },
     "Pull Request": {
-      "version": "0.13.5",
+      "version": "0.13.6",
       "name": "Pull Request",
       "name_slug": "pull-request",
       "job_timeout": 20,
@@ -606,8 +606,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.5",
-          "hash": "4d3fdc15135084bf02b2f4bd48c712d3d06c3f023b9a917cd095b60d336afac6",
+          "version": "0.13.6",
+          "hash": "a8324394894e9ac66191e6ff143b9d6ff66b330bf510ffdfe2d17a5fc3b89eb1",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -623,7 +623,7 @@
       ]
     },
     "Release": {
-      "version": "0.13.5",
+      "version": "0.13.6",
       "name": "Release",
       "name_slug": "release",
       "job_timeout": 20,
@@ -1001,6 +1001,189 @@
           },
           {
             "id": "7",
+            "name": "gradle-publish [test-library-java-gradle]",
+            "slug": "gradle-publish-test-library-java-gradle",
+            "stage": "publish",
+            "scope": "module",
+            "action": "builtin://actions/gradle-publish",
+            "module": "gradle-build-gradle-kts",
+            "module-dir": ".",
+            "run-after": [
+              "betterleaks-scan",
+              "gradle-build-test-library-java-gradle",
+              "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
+              "semgrep-scan",
+              "syft-sbom-test-library-java-gradle",
+              "trivyfs-scan"
+            ],
+            "run-after-by-name": [
+              "betterleaks-scan",
+              "gradle-build [test-library-java-gradle]",
+              "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
+              "semgrep-scan",
+              "syft-sbom [test-library-java-gradle]",
+              "trivyfs-scan"
+            ],
+            "uses-output-of": [
+              "gradle-build-test-library-java-gradle"
+            ],
+            "uses-output-of-by-name": [
+              "gradle-build [test-library-java-gradle]"
+            ],
+            "access": {
+              "env": [
+                {
+                  "name": "WRAPPER_VERIFICATION"
+                },
+                {
+                  "name": "MAVEN_VERSION"
+                },
+                {
+                  "name": "MAVEN_REPO_URL"
+                },
+                {
+                  "name": "MAVEN_REPO_USERNAME",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_HEADER_NAME"
+                },
+                {
+                  "name": "MAVEN_REPO_HEADER_VALUE",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_URL"
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_USERNAME",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_HEADER_NAME"
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_HEADER_VALUE",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_URL"
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_USERNAME",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_HEADER_NAME"
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_HEADER_VALUE",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_GPG_SIGN_PRIVATEKEY",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_GPG_SIGN_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_GPG_SIGN_KEYID",
+                  "secret": true
+                },
+                {
+                  "name": "CID_SIGSTORE_SIGN"
+                },
+                {
+                  "name": "GITHUB_ACTOR"
+                },
+                {
+                  "name": "GITHUB_TOKEN",
+                  "secret": true
+                },
+                {
+                  "name": "^ACTIONS_ID_TOKEN_REQUEST_URL$",
+                  "pattern": true
+                },
+                {
+                  "name": "^ACTIONS_ID_TOKEN_REQUEST_TOKEN$",
+                  "pattern": true,
+                  "secret": true
+                },
+                {
+                  "name": "^SIGSTORE_ID_TOKEN$",
+                  "pattern": true,
+                  "secret": true
+                }
+              ],
+              "executables": [
+                {
+                  "name": "java",
+                  "constraint": "\u003e= 21.0.0-0"
+                }
+              ],
+              "network": [
+                "repo.maven.apache.org:443",
+                "repo1.maven.org:443",
+                "kotlinlang.org:443",
+                "plugins.gradle.org:443",
+                "plugins-artifacts.gradle.org:443",
+                "services.gradle.org:443",
+                "downloads.gradle.org:443",
+                "jcenter.bintray.com:443",
+                "javadoc.io:443",
+                "www.javadocs.dev:443",
+                "central.sonatype.com:443",
+                "maven.pkg.github.com:443",
+                "*.actions.githubusercontent.com:443",
+                "tuf-repo-cdn.sigstore.dev:443",
+                "fulcio.sigstore.dev:443",
+                "rekor.sigstore.dev:443",
+                "*.rekor.sigstore.dev:443",
+                "timestamp.sigstore.dev:443"
+              ],
+              "idTokens": [
+                {
+                  "name": "SIGSTORE_ID_TOKEN",
+                  "audience": "sigstore"
+                }
+              ]
+            },
+            "inputs": {
+              "artifacts": [
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "maven-release-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "order": 7
+          },
+          {
+            "id": "8",
             "name": "checksum-artifacts",
             "slug": "checksum-artifacts",
             "stage": "publish",
@@ -1046,10 +1229,10 @@
                 }
               ]
             },
-            "order": 7
+            "order": 8
           },
           {
-            "id": "8",
+            "id": "9",
             "name": "sigstore-sign",
             "slug": "sigstore-sign",
             "stage": "publish",
@@ -1174,10 +1357,10 @@
                 }
               ]
             },
-            "order": 8
+            "order": 9
           },
           {
-            "id": "9",
+            "id": "10",
             "name": "changelog-generate",
             "slug": "changelog-generate",
             "stage": "publish",
@@ -1210,10 +1393,10 @@
                 }
               ]
             },
-            "order": 9
+            "order": 10
           },
           {
-            "id": "10",
+            "id": "11",
             "name": "gitlab-release-publish",
             "slug": "gitlab-release-publish",
             "stage": "publish",
@@ -1224,6 +1407,7 @@
               "changelog-generate",
               "checksum-artifacts",
               "gradle-build-test-library-java-gradle",
+              "gradle-publish-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
               "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
@@ -1236,6 +1420,7 @@
               "changelog-generate",
               "checksum-artifacts",
               "gradle-build [test-library-java-gradle]",
+              "gradle-publish [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
               "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
@@ -1247,6 +1432,7 @@
               "changelog-generate",
               "checksum-artifacts",
               "gradle-build-test-library-java-gradle",
+              "gradle-publish-test-library-java-gradle",
               "sbom-merge-test-library-java-gradle",
               "sigstore-sign"
             ],
@@ -1254,6 +1440,7 @@
               "changelog-generate",
               "checksum-artifacts",
               "gradle-build [test-library-java-gradle]",
+              "gradle-publish [test-library-java-gradle]",
               "sbom-merge [test-library-java-gradle]",
               "sigstore-sign"
             ],
@@ -1298,11 +1485,15 @@
                 {
                   "type": "sbom",
                   "format": "spdx-json"
+                },
+                {
+                  "type": "maven-release-bundle",
+                  "format": "zip"
                 }
               ]
             },
             "outputs": {},
-            "order": 10
+            "order": 11
           }
         ]
       },
@@ -1317,8 +1508,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.5",
-          "hash": "4d3fdc15135084bf02b2f4bd48c712d3d06c3f023b9a917cd095b60d336afac6",
+          "version": "0.13.6",
+          "hash": "a8324394894e9ac66191e6ff143b9d6ff66b330bf510ffdfe2d17a5fc3b89eb1",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -1334,7 +1525,7 @@
       ]
     },
     "Main": {
-      "version": "0.13.5",
+      "version": "0.13.6",
       "name": "Main",
       "name_slug": "main",
       "job_timeout": 20,
@@ -1365,7 +1556,8 @@
         "stages": [
           "build",
           "test",
-          "scan"
+          "scan",
+          "publish"
         ],
         "steps": [
           {
@@ -1613,6 +1805,185 @@
               ]
             },
             "order": 4
+          },
+          {
+            "id": "5",
+            "name": "gradle-publish [test-library-java-gradle]",
+            "slug": "gradle-publish-test-library-java-gradle",
+            "stage": "publish",
+            "scope": "module",
+            "action": "builtin://actions/gradle-publish",
+            "module": "gradle-build-gradle-kts",
+            "module-dir": ".",
+            "run-after": [
+              "betterleaks-scan",
+              "gradle-build-test-library-java-gradle",
+              "gradle-test-test-library-java-gradle",
+              "semgrep-scan",
+              "trivyfs-scan"
+            ],
+            "run-after-by-name": [
+              "betterleaks-scan",
+              "gradle-build [test-library-java-gradle]",
+              "gradle-test [test-library-java-gradle]",
+              "semgrep-scan",
+              "trivyfs-scan"
+            ],
+            "uses-output-of": [
+              "gradle-build-test-library-java-gradle"
+            ],
+            "uses-output-of-by-name": [
+              "gradle-build [test-library-java-gradle]"
+            ],
+            "access": {
+              "env": [
+                {
+                  "name": "WRAPPER_VERIFICATION"
+                },
+                {
+                  "name": "MAVEN_VERSION"
+                },
+                {
+                  "name": "MAVEN_REPO_URL"
+                },
+                {
+                  "name": "MAVEN_REPO_USERNAME",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_HEADER_NAME"
+                },
+                {
+                  "name": "MAVEN_REPO_HEADER_VALUE",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_URL"
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_USERNAME",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_HEADER_NAME"
+                },
+                {
+                  "name": "MAVEN_REPO_RELEASE_HEADER_VALUE",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_URL"
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_USERNAME",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_HEADER_NAME"
+                },
+                {
+                  "name": "MAVEN_REPO_SNAPSHOT_HEADER_VALUE",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_GPG_SIGN_PRIVATEKEY",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_GPG_SIGN_PASSWORD",
+                  "secret": true
+                },
+                {
+                  "name": "MAVEN_GPG_SIGN_KEYID",
+                  "secret": true
+                },
+                {
+                  "name": "CID_SIGSTORE_SIGN"
+                },
+                {
+                  "name": "GITHUB_ACTOR"
+                },
+                {
+                  "name": "GITHUB_TOKEN",
+                  "secret": true
+                },
+                {
+                  "name": "^ACTIONS_ID_TOKEN_REQUEST_URL$",
+                  "pattern": true
+                },
+                {
+                  "name": "^ACTIONS_ID_TOKEN_REQUEST_TOKEN$",
+                  "pattern": true,
+                  "secret": true
+                },
+                {
+                  "name": "^SIGSTORE_ID_TOKEN$",
+                  "pattern": true,
+                  "secret": true
+                }
+              ],
+              "executables": [
+                {
+                  "name": "java",
+                  "constraint": "\u003e= 21.0.0-0"
+                }
+              ],
+              "network": [
+                "repo.maven.apache.org:443",
+                "repo1.maven.org:443",
+                "kotlinlang.org:443",
+                "plugins.gradle.org:443",
+                "plugins-artifacts.gradle.org:443",
+                "services.gradle.org:443",
+                "downloads.gradle.org:443",
+                "jcenter.bintray.com:443",
+                "javadoc.io:443",
+                "www.javadocs.dev:443",
+                "central.sonatype.com:443",
+                "maven.pkg.github.com:443",
+                "*.actions.githubusercontent.com:443",
+                "tuf-repo-cdn.sigstore.dev:443",
+                "fulcio.sigstore.dev:443",
+                "rekor.sigstore.dev:443",
+                "*.rekor.sigstore.dev:443",
+                "timestamp.sigstore.dev:443"
+              ],
+              "idTokens": [
+                {
+                  "name": "SIGSTORE_ID_TOKEN",
+                  "audience": "sigstore"
+                }
+              ]
+            },
+            "inputs": {
+              "artifacts": [
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "maven-release-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "order": 5
           }
         ]
       },
@@ -1627,8 +1998,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.5",
-          "hash": "4d3fdc15135084bf02b2f4bd48c712d3d06c3f023b9a917cd095b60d336afac6",
+          "version": "0.13.6",
+          "hash": "a8324394894e9ac66191e6ff143b9d6ff66b330bf510ffdfe2d17a5fc3b89eb1",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
