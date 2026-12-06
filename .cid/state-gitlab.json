@@ -1,7 +1,7 @@
 {
   "workflows": {
     "Nightly": {
-      "version": "0.13.1",
+      "version": "0.13.2",
       "name": "Nightly",
       "name_slug": "nightly",
       "job_timeout": 20,
@@ -90,7 +90,7 @@
                 },
                 {
                   "type": "maven-bundle",
-                  "format": "central-portal"
+                  "format": "zip"
                 }
               ]
             },
@@ -296,8 +296,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.1",
-          "hash": "c5a29ea2e7d14a755a2d722127b1368c694e5052c80d0cdb5f594a045d1c14bc",
+          "version": "0.13.2",
+          "hash": "8017b0ff2f9f189a697a29993f4658e21d9cecd74aaed4ae8680291283847c10",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -313,7 +313,7 @@
       ]
     },
     "Pull Request": {
-      "version": "0.13.1",
+      "version": "0.13.2",
       "name": "Pull Request",
       "name_slug": "pull-request",
       "job_timeout": 20,
@@ -400,7 +400,7 @@
                 },
                 {
                   "type": "maven-bundle",
-                  "format": "central-portal"
+                  "format": "zip"
                 }
               ]
             },
@@ -606,8 +606,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.1",
-          "hash": "c5a29ea2e7d14a755a2d722127b1368c694e5052c80d0cdb5f594a045d1c14bc",
+          "version": "0.13.2",
+          "hash": "8017b0ff2f9f189a697a29993f4658e21d9cecd74aaed4ae8680291283847c10",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -623,7 +623,7 @@
       ]
     },
     "Release": {
-      "version": "0.13.1",
+      "version": "0.13.2",
       "name": "Release",
       "name_slug": "release",
       "job_timeout": 20,
@@ -713,7 +713,7 @@
                 },
                 {
                   "type": "maven-bundle",
-                  "format": "central-portal"
+                  "format": "zip"
                 }
               ]
             },
@@ -806,17 +806,13 @@
                 {
                   "type": "sbom",
                   "format": "cyclonedx-json"
-                },
-                {
-                  "type": "sbom",
-                  "format": "spdx-json"
                 }
               ]
             },
             "order": 2
           },
           {
-            "id": "3",
+            "id": "4",
             "name": "betterleaks-scan",
             "slug": "betterleaks-scan",
             "stage": "scan",
@@ -852,7 +848,7 @@
             "order": 3
           },
           {
-            "id": "4",
+            "id": "5",
             "name": "semgrep-scan",
             "slug": "semgrep-scan",
             "stage": "scan",
@@ -900,7 +896,7 @@
             "order": 4
           },
           {
-            "id": "5",
+            "id": "6",
             "name": "trivyfs-scan",
             "slug": "trivyfs-scan",
             "stage": "scan",
@@ -939,7 +935,62 @@
             "order": 5
           },
           {
-            "id": "6",
+            "id": "3",
+            "name": "sbom-merge [test-library-java-gradle]",
+            "slug": "sbom-merge-test-library-java-gradle",
+            "stage": "package",
+            "scope": "module",
+            "action": "builtin://actions/sbom-merge",
+            "module": "gradle-build-gradle-kts",
+            "module-dir": ".",
+            "run-after": [
+              "gradle-build-test-library-java-gradle",
+              "syft-sbom-test-library-java-gradle"
+            ],
+            "run-after-by-name": [
+              "gradle-build [test-library-java-gradle]",
+              "syft-sbom [test-library-java-gradle]"
+            ],
+            "uses-output-of": [
+              "gradle-build-test-library-java-gradle",
+              "syft-sbom-test-library-java-gradle"
+            ],
+            "uses-output-of-by-name": [
+              "gradle-build [test-library-java-gradle]",
+              "syft-sbom [test-library-java-gradle]"
+            ],
+            "access": {},
+            "inputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                }
+              ]
+            },
+            "order": 6
+          },
+          {
+            "id": "7",
             "name": "checksum-artifacts",
             "slug": "checksum-artifacts",
             "stage": "publish",
@@ -949,6 +1000,7 @@
               "betterleaks-scan",
               "gradle-build-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
               "syft-sbom-test-library-java-gradle",
               "trivyfs-scan"
@@ -957,6 +1009,7 @@
               "betterleaks-scan",
               "gradle-build [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
               "syft-sbom [test-library-java-gradle]",
               "trivyfs-scan"
@@ -983,10 +1036,10 @@
                 }
               ]
             },
-            "order": 6
+            "order": 7
           },
           {
-            "id": "7",
+            "id": "8",
             "name": "sigstore-sign",
             "slug": "sigstore-sign",
             "stage": "publish",
@@ -996,6 +1049,7 @@
               "betterleaks-scan",
               "gradle-build-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
               "syft-sbom-test-library-java-gradle",
               "trivyfs-scan"
@@ -1004,16 +1058,19 @@
               "betterleaks-scan",
               "gradle-build [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
               "syft-sbom [test-library-java-gradle]",
               "trivyfs-scan"
             ],
             "uses-output-of": [
               "gradle-build-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "syft-sbom-test-library-java-gradle"
             ],
             "uses-output-of-by-name": [
               "gradle-build [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "syft-sbom [test-library-java-gradle]"
             ],
             "access": {
@@ -1097,7 +1154,7 @@
                 },
                 {
                   "type": "maven-bundle",
-                  "format": "central-portal"
+                  "format": "zip"
                 }
               ]
             },
@@ -1109,10 +1166,10 @@
                 }
               ]
             },
-            "order": 7
+            "order": 8
           },
           {
-            "id": "8",
+            "id": "9",
             "name": "changelog-generate",
             "slug": "changelog-generate",
             "stage": "publish",
@@ -1122,6 +1179,7 @@
               "betterleaks-scan",
               "gradle-build-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
               "syft-sbom-test-library-java-gradle",
               "trivyfs-scan"
@@ -1130,6 +1188,7 @@
               "betterleaks-scan",
               "gradle-build [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
               "syft-sbom [test-library-java-gradle]",
               "trivyfs-scan"
@@ -1143,10 +1202,10 @@
                 }
               ]
             },
-            "order": 8
+            "order": 9
           },
           {
-            "id": "9",
+            "id": "10",
             "name": "gitlab-release-publish",
             "slug": "gitlab-release-publish",
             "stage": "publish",
@@ -1158,6 +1217,7 @@
               "checksum-artifacts",
               "gradle-build-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
               "sigstore-sign",
               "syft-sbom-test-library-java-gradle",
@@ -1169,6 +1229,7 @@
               "checksum-artifacts",
               "gradle-build [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
               "sigstore-sign",
               "syft-sbom [test-library-java-gradle]",
@@ -1178,6 +1239,7 @@
               "changelog-generate",
               "checksum-artifacts",
               "gradle-build-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "sigstore-sign",
               "syft-sbom-test-library-java-gradle"
             ],
@@ -1185,6 +1247,7 @@
               "changelog-generate",
               "checksum-artifacts",
               "gradle-build [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "sigstore-sign",
               "syft-sbom [test-library-java-gradle]"
             ],
@@ -1233,7 +1296,7 @@
               ]
             },
             "outputs": {},
-            "order": 9
+            "order": 10
           }
         ]
       },
@@ -1248,8 +1311,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.1",
-          "hash": "c5a29ea2e7d14a755a2d722127b1368c694e5052c80d0cdb5f594a045d1c14bc",
+          "version": "0.13.2",
+          "hash": "8017b0ff2f9f189a697a29993f4658e21d9cecd74aaed4ae8680291283847c10",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -1265,7 +1328,7 @@
       ]
     },
     "Main": {
-      "version": "0.13.1",
+      "version": "0.13.2",
       "name": "Main",
       "name_slug": "main",
       "job_timeout": 20,
@@ -1352,7 +1415,7 @@
                 },
                 {
                   "type": "maven-bundle",
-                  "format": "central-portal"
+                  "format": "zip"
                 }
               ]
             },
@@ -1558,8 +1621,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.1",
-          "hash": "c5a29ea2e7d14a755a2d722127b1368c694e5052c80d0cdb5f594a045d1c14bc",
+          "version": "0.13.2",
+          "hash": "8017b0ff2f9f189a697a29993f4658e21d9cecd74aaed4ae8680291283847c10",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
