@@ -1,7 +1,7 @@
 {
   "workflows": {
     "Nightly": {
-      "version": "0.13.12",
+      "version": "0.13.13",
       "name": "Nightly",
       "name_slug": "nightly",
       "job_timeout": 20,
@@ -358,8 +358,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.12",
-          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
+          "version": "0.13.13",
+          "hash": "5c0ffe3a91e436ade730569cc79432ffe10ecdaf0956402faf3e52650dcdda27",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -375,7 +375,7 @@
       ]
     },
     "Pull Request": {
-      "version": "0.13.12",
+      "version": "0.13.13",
       "name": "Pull Request",
       "name_slug": "pull-request",
       "job_timeout": 20,
@@ -730,8 +730,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.12",
-          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
+          "version": "0.13.13",
+          "hash": "5c0ffe3a91e436ade730569cc79432ffe10ecdaf0956402faf3e52650dcdda27",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -747,7 +747,7 @@
       ]
     },
     "Release": {
-      "version": "0.13.12",
+      "version": "0.13.13",
       "name": "Release",
       "name_slug": "release",
       "job_timeout": 20,
@@ -1311,7 +1311,14 @@
               "syft-sbom [test-library-java-gradle]"
             ],
             "access": {},
-            "inputs": {},
+            "inputs": {
+              "artifacts": [
+                {
+                  "type": "report",
+                  "format": "malware-scan"
+                }
+              ]
+            },
             "outputs": {
               "artifacts": [
                 {
@@ -1451,8 +1458,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.12",
-          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
+          "version": "0.13.13",
+          "hash": "5c0ffe3a91e436ade730569cc79432ffe10ecdaf0956402faf3e52650dcdda27",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -1468,7 +1475,7 @@
       ]
     },
     "Main": {
-      "version": "0.13.12",
+      "version": "0.13.13",
       "name": "Main",
       "name_slug": "main",
       "job_timeout": 20,
@@ -1823,8 +1830,8 @@
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.13.12",
-          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
+          "version": "0.13.13",
+          "hash": "5c0ffe3a91e436ade730569cc79432ffe10ecdaf0956402faf3e52650dcdda27",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
