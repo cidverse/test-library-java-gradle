@@ -1,7 +1,7 @@
 {
   "workflows": {
     "Nightly": {
-      "version": "0.12.0",
+      "version": "0.13.12",
       "name": "Nightly",
       "name_slug": "nightly",
       "job_timeout": 20,
@@ -24,8 +24,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -76,7 +76,25 @@
               ]
             },
             "inputs": {},
-            "outputs": {},
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                },
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
             "order": 0
           },
           {
@@ -208,38 +226,6 @@
           },
           {
             "id": "4",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 4
-          },
-          {
-            "id": "5",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
@@ -248,26 +234,22 @@
             "run-after": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "access": {
               "env": [
@@ -333,7 +315,7 @@
               ]
             },
             "outputs": {},
-            "order": 5
+            "order": 4
           }
         ]
       },
@@ -348,6 +330,12 @@
           "type": "github-action",
           "version": "v7.0.1",
           "hash": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        "pkg:github-action/actions/deploy-pages": {
+          "id": "actions/deploy-pages",
+          "type": "github-action",
+          "version": "v5.0.1",
+          "hash": "368f82528645a54fb793d4d04e342629a3f51346"
         },
         "pkg:github-action/actions/download-artifact": {
           "id": "actions/download-artifact",
@@ -364,14 +352,14 @@
         "pkg:github-action/step-security/harden-runner": {
           "id": "step-security/harden-runner",
           "type": "github-action",
-          "version": "v2.22.4",
-          "hash": "1d88384fd173af6ecb012dfd0264a306b711241a"
+          "version": "v2.24.0",
+          "hash": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab"
         },
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.12.0",
-          "hash": "11f989eb1e3576b043abce9590a5f1f33053b0674002feb02c0c0d71e842fbb6",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -387,7 +375,7 @@
       ]
     },
     "Pull Request": {
-      "version": "0.12.0",
+      "version": "0.13.12",
       "name": "Pull Request",
       "name_slug": "pull-request",
       "job_timeout": 20,
@@ -408,8 +396,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -460,7 +448,25 @@
               ]
             },
             "inputs": {},
-            "outputs": {},
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                },
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
             "order": 0
           },
           {
@@ -592,38 +598,6 @@
           },
           {
             "id": "4",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 4
-          },
-          {
-            "id": "5",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
@@ -632,26 +606,22 @@
             "run-after": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "access": {
               "env": [
@@ -717,7 +687,7 @@
               ]
             },
             "outputs": {},
-            "order": 5
+            "order": 4
           }
         ]
       },
@@ -732,6 +702,12 @@
           "type": "github-action",
           "version": "v7.0.1",
           "hash": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        "pkg:github-action/actions/deploy-pages": {
+          "id": "actions/deploy-pages",
+          "type": "github-action",
+          "version": "v5.0.1",
+          "hash": "368f82528645a54fb793d4d04e342629a3f51346"
         },
         "pkg:github-action/actions/download-artifact": {
           "id": "actions/download-artifact",
@@ -748,14 +724,14 @@
         "pkg:github-action/step-security/harden-runner": {
           "id": "step-security/harden-runner",
           "type": "github-action",
-          "version": "v2.22.4",
-          "hash": "1d88384fd173af6ecb012dfd0264a306b711241a"
+          "version": "v2.24.0",
+          "hash": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab"
         },
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.12.0",
-          "hash": "11f989eb1e3576b043abce9590a5f1f33053b0674002feb02c0c0d71e842fbb6",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -771,7 +747,7 @@
       ]
     },
     "Release": {
-      "version": "0.12.0",
+      "version": "0.13.12",
       "name": "Release",
       "name_slug": "release",
       "job_timeout": 20,
@@ -793,8 +769,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -805,6 +781,7 @@
           "build",
           "test",
           "scan",
+          "package",
           "publish"
         ],
         "steps": [
@@ -846,7 +823,25 @@
               ]
             },
             "inputs": {},
-            "outputs": {},
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                },
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
             "order": 0
           },
           {
@@ -908,6 +903,34 @@
           },
           {
             "id": "2",
+            "name": "syft-sbom [test-library-java-gradle]",
+            "slug": "syft-sbom-test-library-java-gradle",
+            "stage": "package",
+            "scope": "module",
+            "action": "builtin://actions/syft-sbom",
+            "module": "gradle-build-gradle-kts",
+            "module-dir": ".",
+            "access": {
+              "executables": [
+                {
+                  "name": "syft",
+                  "constraint": "\u003e= 1.46.0"
+                }
+              ]
+            },
+            "inputs": {},
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "syft-json"
+                }
+              ]
+            },
+            "order": 2
+          },
+          {
+            "id": "4",
             "name": "betterleaks-scan",
             "slug": "betterleaks-scan",
             "stage": "scan",
@@ -933,10 +956,10 @@
                 }
               ]
             },
-            "order": 2
+            "order": 3
           },
           {
-            "id": "3",
+            "id": "5",
             "name": "semgrep-scan",
             "slug": "semgrep-scan",
             "stage": "scan",
@@ -974,42 +997,75 @@
                 }
               ]
             },
-            "order": 3
-          },
-          {
-            "id": "4",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
             "order": 4
           },
           {
-            "id": "5",
+            "id": "3",
+            "name": "sbom-merge [test-library-java-gradle]",
+            "slug": "sbom-merge-test-library-java-gradle",
+            "stage": "package",
+            "scope": "module",
+            "action": "builtin://actions/sbom-merge",
+            "module": "gradle-build-gradle-kts",
+            "module-dir": ".",
+            "run-after": [
+              "gradle-build-test-library-java-gradle",
+              "syft-sbom-test-library-java-gradle"
+            ],
+            "run-after-by-name": [
+              "gradle-build [test-library-java-gradle]",
+              "syft-sbom [test-library-java-gradle]"
+            ],
+            "uses-output-of": [
+              "gradle-build-test-library-java-gradle",
+              "syft-sbom-test-library-java-gradle"
+            ],
+            "uses-output-of-by-name": [
+              "gradle-build [test-library-java-gradle]",
+              "syft-sbom [test-library-java-gradle]"
+            ],
+            "access": {
+              "env": [
+                {
+                  "name": "CID_SBOM_SUPPLIER"
+                }
+              ]
+            },
+            "inputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "syft-json"
+                },
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                }
+              ]
+            },
+            "order": 5
+          },
+          {
+            "id": "6",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
@@ -1018,26 +1074,22 @@
             "run-after": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "access": {
               "env": [
@@ -1103,10 +1155,138 @@
               ]
             },
             "outputs": {},
-            "order": 5
+            "order": 6
           },
           {
-            "id": "6",
+            "id": "7",
+            "name": "sigstore-sign",
+            "slug": "sigstore-sign",
+            "stage": "publish",
+            "scope": "project",
+            "action": "builtin://actions/sigstore-sign",
+            "run-after": [
+              "betterleaks-scan",
+              "gradle-build-test-library-java-gradle",
+              "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
+              "semgrep-scan",
+              "sonarqube-scan",
+              "syft-sbom-test-library-java-gradle"
+            ],
+            "run-after-by-name": [
+              "betterleaks-scan",
+              "gradle-build [test-library-java-gradle]",
+              "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
+              "semgrep-scan",
+              "sonarqube-scan",
+              "syft-sbom [test-library-java-gradle]"
+            ],
+            "uses-output-of": [
+              "gradle-build-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle"
+            ],
+            "uses-output-of-by-name": [
+              "gradle-build [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]"
+            ],
+            "access": {
+              "env": [
+                {
+                  "name": "CID_SIGSTORE_SIGN"
+                },
+                {
+                  "name": "^GITHUB_SERVER_URL$",
+                  "pattern": true
+                },
+                {
+                  "name": "^GITHUB_WORKFLOW_REF$",
+                  "pattern": true
+                },
+                {
+                  "name": "GITHUB_TOKEN",
+                  "secret": true
+                },
+                {
+                  "name": "^GITHUB_ACTIONS$",
+                  "pattern": true
+                },
+                {
+                  "name": "^GITHUB_REPOSITORY$",
+                  "pattern": true
+                },
+                {
+                  "name": "^GITHUB_API_URL$",
+                  "pattern": true
+                },
+                {
+                  "name": "^CI_RUNNER_ID$",
+                  "pattern": true
+                },
+                {
+                  "name": "^ACTIONS_ID_TOKEN_REQUEST_URL$",
+                  "pattern": true
+                },
+                {
+                  "name": "^ACTIONS_ID_TOKEN_REQUEST_TOKEN$",
+                  "pattern": true,
+                  "secret": true
+                },
+                {
+                  "name": "^SIGSTORE_ID_TOKEN$",
+                  "pattern": true,
+                  "secret": true
+                }
+              ],
+              "network": [
+                "*.actions.githubusercontent.com:443",
+                "tuf-repo-cdn.sigstore.dev:443",
+                "fulcio.sigstore.dev:443",
+                "rekor.sigstore.dev:443",
+                "*.rekor.sigstore.dev:443",
+                "timestamp.sigstore.dev:443"
+              ],
+              "resources": [
+                "attestations"
+              ],
+              "idTokens": [
+                {
+                  "name": "SIGSTORE_ID_TOKEN",
+                  "audience": "sigstore"
+                }
+              ]
+            },
+            "inputs": {
+              "artifacts": [
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "signature",
+                  "format": "sigstore"
+                }
+              ]
+            },
+            "order": 7
+          },
+          {
+            "id": "8",
             "name": "changelog-generate",
             "slug": "changelog-generate",
             "stage": "publish",
@@ -1116,17 +1296,19 @@
               "betterleaks-scan",
               "gradle-build-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
               "sonarqube-scan",
-              "trivyfs-scan"
+              "syft-sbom-test-library-java-gradle"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "gradle-build [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
               "sonarqube-scan",
-              "trivyfs-scan"
+              "syft-sbom [test-library-java-gradle]"
             ],
             "access": {},
             "inputs": {},
@@ -1137,10 +1319,10 @@
                 }
               ]
             },
-            "order": 6
+            "order": 8
           },
           {
-            "id": "7",
+            "id": "9",
             "name": "github-release-publish",
             "slug": "github-release-publish",
             "stage": "publish",
@@ -1151,24 +1333,34 @@
               "changelog-generate",
               "gradle-build-test-library-java-gradle",
               "gradle-test-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
               "semgrep-scan",
+              "sigstore-sign",
               "sonarqube-scan",
-              "trivyfs-scan"
+              "syft-sbom-test-library-java-gradle"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "changelog-generate",
               "gradle-build [test-library-java-gradle]",
               "gradle-test [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
               "semgrep-scan",
+              "sigstore-sign",
               "sonarqube-scan",
-              "trivyfs-scan"
+              "syft-sbom [test-library-java-gradle]"
             ],
             "uses-output-of": [
-              "changelog-generate"
+              "changelog-generate",
+              "gradle-build-test-library-java-gradle",
+              "sbom-merge-test-library-java-gradle",
+              "sigstore-sign"
             ],
             "uses-output-of-by-name": [
-              "changelog-generate"
+              "changelog-generate",
+              "gradle-build [test-library-java-gradle]",
+              "sbom-merge [test-library-java-gradle]",
+              "sigstore-sign"
             ],
             "access": {
               "env": [
@@ -1192,11 +1384,31 @@
                 {
                   "type": "signature",
                   "format": "pgp"
+                },
+                {
+                  "type": "signature",
+                  "format": "sigstore"
+                },
+                {
+                  "type": "checksum",
+                  "format": "sha256"
+                },
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                },
+                {
+                  "type": "maven-release-bundle",
+                  "format": "zip"
                 }
               ]
             },
             "outputs": {},
-            "order": 7
+            "order": 9
           }
         ]
       },
@@ -1211,6 +1423,12 @@
           "type": "github-action",
           "version": "v7.0.1",
           "hash": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        "pkg:github-action/actions/deploy-pages": {
+          "id": "actions/deploy-pages",
+          "type": "github-action",
+          "version": "v5.0.1",
+          "hash": "368f82528645a54fb793d4d04e342629a3f51346"
         },
         "pkg:github-action/actions/download-artifact": {
           "id": "actions/download-artifact",
@@ -1227,14 +1445,14 @@
         "pkg:github-action/step-security/harden-runner": {
           "id": "step-security/harden-runner",
           "type": "github-action",
-          "version": "v2.22.4",
-          "hash": "1d88384fd173af6ecb012dfd0264a306b711241a"
+          "version": "v2.24.0",
+          "hash": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab"
         },
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.12.0",
-          "hash": "11f989eb1e3576b043abce9590a5f1f33053b0674002feb02c0c0d71e842fbb6",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
@@ -1250,7 +1468,7 @@
       ]
     },
     "Main": {
-      "version": "0.12.0",
+      "version": "0.13.12",
       "name": "Main",
       "name_slug": "main",
       "job_timeout": 20,
@@ -1271,8 +1489,8 @@
         "api.github.com:443",
         "codeload.github.com:443",
         "uploads.github.com:443",
-        "objects.githubusercontent.com:443",
         "raw.githubusercontent.com:443",
+        "objects.githubusercontent.com:443",
         "release-assets.githubusercontent.com:443",
         "ghcr.io:443",
         "pkg-containers.githubusercontent.com:443"
@@ -1323,7 +1541,25 @@
               ]
             },
             "inputs": {},
-            "outputs": {},
+            "outputs": {
+              "artifacts": [
+                {
+                  "type": "sbom",
+                  "format": "cyclonedx-json"
+                },
+                {
+                  "type": "sbom",
+                  "format": "spdx-json"
+                },
+                {
+                  "type": "binary"
+                },
+                {
+                  "type": "maven-bundle",
+                  "format": "zip"
+                }
+              ]
+            },
             "order": 0
           },
           {
@@ -1455,38 +1691,6 @@
           },
           {
             "id": "4",
-            "name": "trivyfs-scan",
-            "slug": "trivyfs-scan",
-            "stage": "scan",
-            "scope": "project",
-            "action": "builtin://actions/trivyfs-scan",
-            "access": {
-              "executables": [
-                {
-                  "name": "trivy",
-                  "constraint": "\u003e 0.69.6"
-                }
-              ],
-              "network": [
-                "http://mirror.gcr.io:443|GET,HEAD"
-              ],
-              "resources": [
-                "security-events"
-              ]
-            },
-            "inputs": {},
-            "outputs": {
-              "artifacts": [
-                {
-                  "type": "report",
-                  "format": "sarif"
-                }
-              ]
-            },
-            "order": 4
-          },
-          {
-            "id": "5",
             "name": "sonarqube-scan",
             "slug": "sonarqube-scan",
             "stage": "scan",
@@ -1495,26 +1699,22 @@
             "run-after": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "run-after-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of": [
               "betterleaks-scan",
               "gradle-test-test-library-java-gradle",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "uses-output-of-by-name": [
               "betterleaks-scan",
               "gradle-test [test-library-java-gradle]",
-              "semgrep-scan",
-              "trivyfs-scan"
+              "semgrep-scan"
             ],
             "access": {
               "env": [
@@ -1580,7 +1780,7 @@
               ]
             },
             "outputs": {},
-            "order": 5
+            "order": 4
           }
         ]
       },
@@ -1595,6 +1795,12 @@
           "type": "github-action",
           "version": "v7.0.1",
           "hash": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        "pkg:github-action/actions/deploy-pages": {
+          "id": "actions/deploy-pages",
+          "type": "github-action",
+          "version": "v5.0.1",
+          "hash": "368f82528645a54fb793d4d04e342629a3f51346"
         },
         "pkg:github-action/actions/download-artifact": {
           "id": "actions/download-artifact",
@@ -1611,14 +1817,14 @@
         "pkg:github-action/step-security/harden-runner": {
           "id": "step-security/harden-runner",
           "type": "github-action",
-          "version": "v2.22.4",
-          "hash": "1d88384fd173af6ecb012dfd0264a306b711241a"
+          "version": "v2.24.0",
+          "hash": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab"
         },
         "pkg:github/cidverse/cid": {
           "id": "cidverse/cid",
           "type": "github",
-          "version": "0.12.0",
-          "hash": "11f989eb1e3576b043abce9590a5f1f33053b0674002feb02c0c0d71e842fbb6",
+          "version": "0.13.12",
+          "hash": "eb08c8357ff05d23848c47d8c1be69d9ab8225dda57795ec346a86bf0f2ba94c",
           "gpg-fingerprint": "76A4948E69C62589C7B0AB84E414434DF5371FB6"
         }
       },
